@@ -6,6 +6,7 @@ import Navbar from "@components/Navbar";
 import Projects from "@components/Projects";
 import Skills from "@components/Skills";
 import ParticlesBackground from "@components/ParticlesBackground";
+import { Analytics } from "@vercel/analytics/react";
 
 const sections = [
   { Component: Hero },
@@ -17,21 +18,24 @@ const sections = [
 
 function App() {
   return (
-    <div className="relative">
-      <div className="absolute inset-0 z-0">
-        <ParticlesBackground />
-      </div>
+    <>
+      <div className="relative">
+        <div className="absolute inset-0 z-0">
+          <ParticlesBackground />
+        </div>
 
-      <div className="relative z-10">
-        <Navbar />
-        <main>
-          {sections.map((section, index) => (
-            <section.Component key={index} />
-          ))}
-        </main>
-        <Footer />
+        <div className="relative z-10">
+          <Navbar />
+          <main>
+            {sections.map((section, index) => (
+              <section.Component key={index} />
+            ))}
+          </main>
+          <Footer />
+        </div>
       </div>
-    </div>
+      <Analytics />
+    </>
   );
 }
 
